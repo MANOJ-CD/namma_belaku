@@ -1,0 +1,436 @@
+import React from 'react';
+import {
+  View,
+  Text,
+  StyleSheet,
+  ScrollView,
+  TouchableOpacity,
+  Linking,
+  Alert,
+} from 'react-native';
+import {
+  PhoneCall,
+  Zap,
+  Lightbulb,
+  ShieldAlert,
+  MapPin,
+  Clock,
+  ArrowRight,
+  ExternalLink,
+  Flame,
+  CheckCircle2,
+} from 'lucide-react-native';
+import { useTheme } from '../theme/ThemeContext';
+import { Colors } from '../theme/colors';
+
+export const ServicesScreen: React.FC = () => {
+  const { isDark, colors } = useTheme();
+
+  const handleCall1912 = () => {
+    Alert.alert(
+      'BESCOM 24x7 Emergency Line',
+      'Call 1912 immediately for fallen live electrical wires, transformer sparks, or severe electrical safety hazards?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Call 1912',
+          style: 'destructive',
+          onPress: () => Linking.openURL('tel:1912'),
+        },
+      ]
+    );
+  };
+
+  const handleCallBBMPHelpline = () => {
+    Alert.alert(
+      'BBMP Control Room Helpline',
+      'Call BBMP Central Control Room (080-22660000) for general civic infrastructure and streetlight grievances?',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Call BBMP',
+          onPress: () => Linking.openURL('tel:08022660000'),
+        },
+      ]
+    );
+  };
+
+  const services = [
+    {
+      id: 'bescom-1912',
+      title: 'BESCOM 24x7 Electrical Emergency',
+      desc: 'Immediate dispatch for snapped high-voltage cables, exploding transformers, and electrical fire hazards.',
+      sla: 'Response < 30 mins',
+      icon: PhoneCall,
+      iconColor: Colors.rose500,
+      badge: 'URGENT 24x7',
+      badgeColor: 'rgba(244, 63, 94, 0.18)',
+      badgeTextColor: Colors.rose500,
+      action: handleCall1912,
+      actionText: 'Call 1912 Now',
+    },
+    {
+      id: 'streetlight-repair',
+      title: 'Streetlight Luminaire & LED Repair',
+      desc: 'BBMP electrical gang inspection for burnt bulbs, flickering luminaires, and damaged brackets.',
+      sla: 'Resolution: 24 - 48 Hours',
+      icon: Lightbulb,
+      iconColor: Colors.neonAmber,
+      badge: 'BBMP ELECTRICAL',
+      badgeColor: 'rgba(245, 158, 11, 0.16)',
+      badgeTextColor: Colors.neonAmber,
+    },
+    {
+      id: 'spark-wire',
+      title: 'Overhead High-Tension Wire Hazard',
+      desc: 'Lineman team dispatch for sparking conductors, low-hanging cables, and tree entanglement.',
+      sla: 'Priority SLA: 4 Hours',
+      icon: Zap,
+      iconColor: Colors.neonCyan,
+      badge: 'BESCOM GRID',
+      badgeColor: 'rgba(6, 182, 212, 0.16)',
+      badgeTextColor: Colors.neonCyan,
+    },
+    {
+      id: 'transformer-safety',
+      title: 'Transformer & Feeder Box Safety',
+      desc: 'Protective enclosure fencing repair, oil leakage check, and earthing terminal restoration.',
+      sla: 'SLA: 2 - 3 Days',
+      icon: ShieldAlert,
+      iconColor: Colors.emerald500,
+      badge: 'SAFETY AUDIT',
+      badgeColor: 'rgba(16, 185, 129, 0.16)',
+      badgeTextColor: Colors.emerald500,
+    },
+    {
+      id: 'dark-spots',
+      title: 'Dark Spot Illumination & Pole Erection',
+      desc: 'Propose new streetlight pole installations for unlit pedestrian footpaths and crime-prone stretches.',
+      sla: 'SLA: 7 - 14 Days',
+      icon: MapPin,
+      iconColor: Colors.blue500,
+      badge: 'CIVIC EXPANSION',
+      badgeColor: 'rgba(59, 130, 246, 0.16)',
+      badgeTextColor: Colors.blue500,
+    },
+  ];
+
+  return (
+    <ScrollView
+      style={[styles.container, { backgroundColor: colors.background }]}
+      contentContainerStyle={styles.contentContainer}
+      showsVerticalScrollIndicator={false}
+    >
+      {/* Header Banner */}
+      <View style={styles.heroBanner}>
+        <View style={styles.heroBadge}>
+          <Flame size={13} color={Colors.neonAmber} />
+          <Text style={styles.heroBadgeText}>NAMMA BENGALURU CIVIC GRID</Text>
+        </View>
+        <Text style={[styles.heroTitle, { color: colors.text }]}>
+          Civic Services & Escalation Matrix
+        </Text>
+        <Text style={[styles.heroSubtitle, { color: colors.textSecondary }]}>
+          Direct municipal and electrical grid assistance channels across 198 BBMP wards.
+        </Text>
+      </View>
+
+      {/* Emergency Call Box */}
+      <TouchableOpacity
+        style={styles.emergencyCard}
+        onPress={handleCall1912}
+        activeOpacity={0.85}
+      >
+        <View style={styles.emergencyLeft}>
+          <View style={styles.emergencyIconWrap}>
+            <PhoneCall size={22} color="#FFF" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.emergencyHeadline}>BESCOM 24x7 Helpline: 1912</Text>
+            <Text style={styles.emergencyDetail}>
+              Tap to report live wires or sparks across Bengaluru
+            </Text>
+          </View>
+        </View>
+        <View style={styles.emergencyPill}>
+          <Text style={styles.emergencyPillText}>CALL 1912</Text>
+        </View>
+      </TouchableOpacity>
+
+      {/* Services List */}
+      <Text style={[styles.sectionHeading, { color: colors.text }]}>
+        Available Grid Services
+      </Text>
+
+      {services.map((item) => {
+        const Icon = item.icon;
+        return (
+          <TouchableOpacity
+            key={item.id}
+            style={[
+              styles.serviceCard,
+              {
+                backgroundColor: colors.card,
+                borderColor: colors.cardBorder,
+              },
+            ]}
+            onPress={item.action}
+            activeOpacity={item.action ? 0.75 : 1}
+          >
+            <View style={styles.cardHeader}>
+              <View
+                style={[
+                  styles.iconWrap,
+                  { backgroundColor: `${item.iconColor}22` },
+                ]}
+              >
+                <Icon size={18} color={item.iconColor} />
+              </View>
+
+              <View
+                style={[
+                  styles.badgeWrap,
+                  { backgroundColor: item.badgeColor },
+                ]}
+              >
+                <Text style={[styles.badgeText, { color: item.badgeTextColor }]}>
+                  {item.badge}
+                </Text>
+              </View>
+            </View>
+
+            <Text style={[styles.serviceTitle, { color: colors.text }]}>
+              {item.title}
+            </Text>
+
+            <Text style={[styles.serviceDesc, { color: colors.textSecondary }]}>
+              {item.desc}
+            </Text>
+
+            <View style={styles.cardFooter}>
+              <View style={styles.slaWrap}>
+                <Clock size={12} color={colors.textMuted} />
+                <Text style={[styles.slaText, { color: colors.textMuted }]}>
+                  {item.sla}
+                </Text>
+              </View>
+
+              {item.action && (
+                <View style={styles.actionWrap}>
+                  <Text style={[styles.actionText, { color: item.iconColor }]}>
+                    {item.actionText}
+                  </Text>
+                  <ArrowRight size={13} color={item.iconColor} />
+                </View>
+              )}
+            </View>
+          </TouchableOpacity>
+        );
+      })}
+
+      {/* BBMP Control Room Secondary Helpline */}
+      <TouchableOpacity
+        style={[
+          styles.bbmpCard,
+          {
+            backgroundColor: isDark ? 'rgba(59, 130, 246, 0.1)' : '#EFF6FF',
+            borderColor: isDark ? 'rgba(59, 130, 246, 0.25)' : '#BFDBFE',
+          },
+        ]}
+        onPress={handleCallBBMPHelpline}
+        activeOpacity={0.8}
+      >
+        <View style={{ flex: 1 }}>
+          <Text style={[styles.bbmpTitle, { color: colors.text }]}>
+            BBMP Central Grievance Control Room
+          </Text>
+          <Text style={[styles.bbmpSub, { color: colors.textSecondary }]}>
+            Toll-free line: 080-22660000 / 1533
+          </Text>
+        </View>
+        <ExternalLink size={18} color={Colors.blue600} />
+      </TouchableOpacity>
+    </ScrollView>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  contentContainer: {
+    padding: 16,
+    paddingBottom: 24,
+  },
+  heroBanner: {
+    marginBottom: 18,
+  },
+  heroBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 6,
+  },
+  heroBadgeText: {
+    fontSize: 10,
+    fontWeight: '800',
+    color: Colors.neonAmber,
+    letterSpacing: 1,
+  },
+  heroTitle: {
+    fontSize: 22,
+    fontWeight: '800',
+    letterSpacing: -0.5,
+    marginBottom: 4,
+  },
+  heroSubtitle: {
+    fontSize: 13,
+    lineHeight: 18,
+  },
+  emergencyCard: {
+    backgroundColor: Colors.rose600,
+    borderRadius: 18,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 20,
+    shadowColor: Colors.rose600,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.35,
+    shadowRadius: 12,
+    elevation: 6,
+  },
+  emergencyLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    flex: 1,
+    marginRight: 10,
+  },
+  emergencyIconWrap: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  emergencyHeadline: {
+    color: '#FFF',
+    fontSize: 14,
+    fontWeight: '800',
+    marginBottom: 2,
+  },
+  emergencyDetail: {
+    color: 'rgba(255, 255, 255, 0.85)',
+    fontSize: 11,
+    fontWeight: '500',
+  },
+  emergencyPill: {
+    backgroundColor: '#FFF',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 12,
+  },
+  emergencyPillText: {
+    color: Colors.rose700,
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 0.5,
+  },
+  sectionHeading: {
+    fontSize: 15,
+    fontWeight: '800',
+    marginBottom: 12,
+    letterSpacing: 0.2,
+  },
+  serviceCard: {
+    borderRadius: 18,
+    borderWidth: 1,
+    padding: 16,
+    marginBottom: 14,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 2,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  iconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  badgeWrap: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+  },
+  badgeText: {
+    fontSize: 9,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+  },
+  serviceTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    marginBottom: 6,
+  },
+  serviceDesc: {
+    fontSize: 12,
+    lineHeight: 18,
+    marginBottom: 12,
+  },
+  cardFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255, 255, 255, 0.06)',
+    paddingTop: 10,
+  },
+  slaWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
+  slaText: {
+    fontSize: 11,
+    fontWeight: '600',
+  },
+  actionWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  actionText: {
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  bbmpCard: {
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 6,
+  },
+  bbmpTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    marginBottom: 2,
+  },
+  bbmpSub: {
+    fontSize: 11,
+  },
+});
+
