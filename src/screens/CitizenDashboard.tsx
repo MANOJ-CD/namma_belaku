@@ -13,6 +13,7 @@ import {
   Alert,
   Platform,
   KeyboardAvoidingView,
+  useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Colors } from '../theme/colors';
@@ -110,6 +111,8 @@ export const CitizenDashboard: React.FC<CitizenDashboardProps> = ({
   clerkToken,
 }) => {
   const { isDark, colors } = useTheme();
+  const { width: windowWidth } = useWindowDimensions();
+  const isWide = windowWidth >= 900;
   // Four tabs in floating glassmorphism navigation: Home (Report Defect), Track, Services, Account
   const [activeTab, setActiveTab] = useState<MainTabType>('HOME');
 
@@ -554,6 +557,9 @@ export const CitizenDashboard: React.FC<CitizenDashboardProps> = ({
       ) : activeTab === 'TRACK' ? (
         /* TAB: Track Reports Reported Strictly By This User */
         <FlatList
+          key={isWide ? 'track-grid-2' : 'track-grid-1'}
+          numColumns={isWide ? 2 : 1}
+          columnWrapperStyle={isWide ? { gap: 16 } : undefined}
           data={filteredIssues}
           keyExtractor={(item) => item.id}
           refreshControl={

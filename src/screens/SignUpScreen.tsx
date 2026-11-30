@@ -67,6 +67,7 @@ export const SignUpScreen: React.FC<SignUpScreenProps> = ({
   const [verificationCode, setVerificationCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
+  const [statusBanner, setStatusBanner] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
 
   // Cinematic "Opening from Shade" animation when splash screen transitions
   const shadeAnim = useRef(new Animated.Value(0)).current;
