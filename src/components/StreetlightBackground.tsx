@@ -59,15 +59,15 @@ export const StreetlightBackground: React.FC<StreetlightBackgroundProps> = ({
   // - Metal Curved Bracket: arches high and extends to X = ~740
   // - Streetlight Lamp Head: X = 740, Y = 200 (74% from left, 20% from top)
   // - Light Beam: shines downwards from the lamp head toward the center/right
+  const isDesktop = screenWidth >= 768;
   const imgHeight = Math.max(screenHeight, 720);
-  const imgWidth = imgHeight; // maintain 1:1 aspect ratio
+  const imgWidth = isDesktop ? screenWidth : imgHeight;
 
-  // Position the pole 16dp from the left edge of the phone screen
-  // 0.38 * imgWidth + leftOffset = 16 => leftOffset = 16 - 0.38 * imgWidth
-  const leftOffset = 16 - 0.38 * imgWidth;
+  // Position the pole 16dp from the left edge on mobile; full-bleed on desktop
+  const leftOffset = isDesktop ? 0 : 16 - 0.38 * imgWidth;
 
   // Exact coordinates of the lamp head on the user's screen
-  const lampX = 0.74 * imgWidth + leftOffset;
+  const lampX = isDesktop ? screenWidth * 0.5 : 0.74 * imgWidth + leftOffset;
   const lampY = 0.20 * imgHeight;
 
   // Cone of light vertices:
