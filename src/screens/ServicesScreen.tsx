@@ -348,7 +348,7 @@ const styles = StyleSheet.create({
   },
   contentContainer: {
     padding: 16,
-    paddingBottom: 24,
+    paddingBottom: 110,
   },
   heroBanner: {
     marginBottom: 18,
