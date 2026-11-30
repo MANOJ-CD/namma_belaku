@@ -763,6 +763,9 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: Colors.white,
     borderRadius: 24,
+    width: '100%',
+    maxWidth: 460,
+    alignSelf: 'center',
     padding: 22,
     borderWidth: 1.5,
     borderColor: Colors.slate200,

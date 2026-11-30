@@ -721,6 +721,9 @@ const styles = StyleSheet.create({
     paddingTop: 24,
     paddingBottom: 180,
     flexGrow: 1,
+    width: '100%',
+    maxWidth: 500,
+    alignSelf: 'center',
   },
   brandHero: {
     alignItems: 'center',
