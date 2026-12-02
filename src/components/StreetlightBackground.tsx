@@ -53,7 +53,7 @@ export const StreetlightBackground: React.FC<StreetlightBackgroundProps> = ({
     return () => loop.stop();
   }, [glowAnim]);
 
-  // Image & Streetlight Geometry Calculation:
+  // Image & Streetlight Geometry Calculation: 
   // The original photo is 1000x1000 (1:1 square):
   // - Wooden Pole: X = ~380 (38% from left)
   // - Metal Curved Bracket: arches high and extends to X = ~740
@@ -65,6 +65,16 @@ export const StreetlightBackground: React.FC<StreetlightBackgroundProps> = ({
 
   // Position the pole 16dp from the left edge on mobile; full-bleed on desktop
   const leftOffset = isDesktop ? 0 : 16 - 0.38 * imgWidth;
+  // Ensure the 1:1 photo covers the full viewport on both narrow phones and wide desktop monitors
+  const baseSize = Math.max(screenHeight, 720);
+  const isWideViewport = screenWidth > 640;
+  const imgWidth = isWideViewport ? Math.max(baseSize, screenWidth * 1.15) : baseSize;
+  const imgHeight = imgWidth; // maintain 1:1 aspect ratio
+
+  // On mobile: position pole 16dp from left. On tablet/desktop: keep pole & lamp framed nicely.
+  const leftOffset = isWideViewport
+    ? Math.min(0, (screenWidth - imgWidth) * 0.42)
+    : 16 - 0.38 * imgWidth;
 
   // Exact coordinates of the lamp head on the user's screen
   const lampX = isDesktop ? screenWidth * 0.5 : 0.74 * imgWidth + leftOffset;

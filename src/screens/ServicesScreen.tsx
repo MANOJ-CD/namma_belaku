@@ -42,9 +42,17 @@ export const ServicesScreen: React.FC = () => {
       setAiLoading(false);
     }
   };
+import { useResponsive } from '../utils/responsive';
+import { showAlert } from '../utils/alert';
+
+const WebSafeAlert = { alert: showAlert };
+
+export const ServicesScreen: React.FC = () => {
+  const { isDark, colors } = useTheme();
+  const { isTablet, isDesktop } = useResponsive();
 
   const handleCall1912 = () => {
-    Alert.alert(
+    WebSafeAlert.alert(
       'BESCOM 24x7 Emergency Line',
       'Call 1912 immediately for fallen live electrical wires, transformer sparks, or severe electrical safety hazards?',
       [
@@ -59,7 +67,7 @@ export const ServicesScreen: React.FC = () => {
   };
 
   const handleCallBBMPHelpline = () => {
-    Alert.alert(
+    WebSafeAlert.alert(
       'BBMP Control Room Helpline',
       'Call BBMP Central Control Room (080-22660000) for general civic infrastructure and streetlight grievances?',
       [
@@ -135,7 +143,10 @@ export const ServicesScreen: React.FC = () => {
   return (
     <ScrollView
       style={[styles.container, { backgroundColor: colors.background }]}
-      contentContainerStyle={styles.contentContainer}
+      contentContainerStyle={[
+        styles.contentContainer,
+        { width: '100%', maxWidth: 1120, alignSelf: 'center' },
+      ]}
       showsVerticalScrollIndicator={false}
     >
       {/* Ask Belaku AI Quick Triage */}
@@ -250,21 +261,36 @@ export const ServicesScreen: React.FC = () => {
         Available Grid Services
       </Text>
 
-      {services.map((item) => {
-        const Icon = item.icon;
-        return (
-          <TouchableOpacity
-            key={item.id}
-            style={[
-              styles.serviceCard,
-              {
-                backgroundColor: colors.card,
-                borderColor: colors.cardBorder,
-              },
-            ]}
-            onPress={item.action}
-            activeOpacity={item.action ? 0.75 : 1}
-          >
+      <View
+        style={[
+          (isTablet || isDesktop) && {
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            gap: 14,
+          },
+        ]}
+      >
+        {services.map((item) => {
+          const Icon = item.icon;
+          const cardWidthStyle = isDesktop
+            ? { width: '32%' as const, marginBottom: 0 }
+            : isTablet
+            ? { width: '48.5%' as const, marginBottom: 0 }
+            : {};
+          return (
+            <TouchableOpacity
+              key={item.id}
+              style={[
+                styles.serviceCard,
+                cardWidthStyle,
+                {
+                  backgroundColor: colors.card,
+                  borderColor: colors.cardBorder,
+                },
+              ]}
+              onPress={item.action}
+              activeOpacity={item.action ? 0.75 : 1}
+            >
             <View style={styles.cardHeader}>
               <View
                 style={[
@@ -313,8 +339,9 @@ export const ServicesScreen: React.FC = () => {
               )}
             </View>
           </TouchableOpacity>
-        );
-      })}
+          );
+        })}
+      </View>
 
       {/* BBMP Control Room Secondary Helpline */}
       <TouchableOpacity
